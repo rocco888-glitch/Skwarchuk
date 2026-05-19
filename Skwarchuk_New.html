@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skwarchuk Funeral Homes — Bradford & Mount Albert, ON</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #faf9f7;
+    --warm-grey: #f3f0eb;
+    --stone: #e6e0d6;
+    --gold: #c4a46b;
+    --gold-light: #dfc08a;
+    --ink: #2b2620;
+    --mid: #7a7068;
+    --light: #b0a898;
+    --border: rgba(196,164,107,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--stone);
+    padding: 0 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 80px;
+  }
+  .nav-brand {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .nav-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 17px; color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .nav-sub {
+    font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 0.04em;
+    color: var(--mid); text-decoration: none;
+    transition: color 0.2s; font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-call {
+    font-size: 13px; color: var(--ink);
+    text-decoration: none; font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .nav-btn {
+    background: var(--gold); color: white;
+    padding: 10px 22px; font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; font-family: 'Nunito', sans-serif;
+    font-weight: 600; transition: background 0.25s;
+    border-radius: 2px;
+  }
+  .nav-btn:hover { background: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center; padding: 80px 64px;
+    background: var(--off-white);
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(38px, 4vw, 60px);
+    font-weight: 400; line-height: 1.25;
+    color: var(--ink); margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 16px; line-height: 1.9;
+    color: var(--mid); margin-bottom: 48px;
+    max-width: 440px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-gold {
+    background: var(--gold); color: white;
+    padding: 15px 36px; font-size: 13px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; font-family: 'Nunito', sans-serif;
+    font-weight: 600; transition: background 0.25s; border-radius: 2px;
+  }
+  .btn-gold:hover { background: var(--ink); }
+  .btn-ghost {
+    border: 1px solid var(--stone); color: var(--ink);
+    padding: 15px 36px; font-size: 13px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; font-family: 'Nunito', sans-serif;
+    font-weight: 600; transition: all 0.25s; border-radius: 2px;
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .hero-trust {
+    margin-top: 56px; padding-top: 40px;
+    border-top: 1px solid var(--stone);
+    display: flex; gap: 40px; flex-wrap: wrap;
+  }
+  .trust-stat { }
+  .trust-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 28px; color: var(--ink);
+    line-height: 1;
+  }
+  .trust-label {
+    font-size: 12px; color: var(--light);
+    letter-spacing: 0.06em; margin-top: 4px;
+  }
+  .hero-right {
+    background: var(--warm-grey);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; min-height: 600px;
+  }
+  /* SVG Illustration replacing photo */
+  .hero-illustration {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* RIBBON */
+  .ribbon {
+    background: var(--ink);
+    padding: 22px 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .ribbon-item {
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(255,255,255,0.7); font-size: 13px;
+  }
+  .ribbon-item strong { color: var(--gold-light); font-weight: 600; }
+  .ribbon-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+
+  /* ABOUT */
+  .about { padding: 120px 64px; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+  .section-heading {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400; line-height: 1.25;
+    color: var(--ink); margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+  .about-text { font-size: 15px; line-height: 1.95; color: var(--mid); margin-bottom: 18px; }
+  .about-quote {
+    margin-top: 40px; padding: 32px 36px 32px 28px;
+    border-left: 2px solid var(--gold);
+    background: var(--off-white);
+  }
+  .about-quote p {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px; font-style: italic;
+    line-height: 1.65; color: var(--ink); margin-bottom: 14px;
+  }
+  .about-quote cite {
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .about-right { }
+  .family-timeline { }
+  .timeline-item {
+    display: flex; gap: 24px;
+    padding-bottom: 36px; position: relative;
+  }
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute; left: 19px; top: 40px;
+    width: 1px; bottom: 0;
+    background: var(--stone);
+  }
+  .timeline-dot {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 50%; background: var(--off-white);
+    border: 1px solid var(--stone);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .timeline-content h4 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .timeline-year {
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .timeline-content p { font-size: 14px; color: var(--mid); line-height: 1.75; }
+  .award-badge {
+    margin-top: 36px; padding: 24px 28px;
+    background: linear-gradient(135deg, var(--warm-grey), var(--off-white));
+    border: 1px solid var(--stone);
+    display: flex; align-items: center; gap: 20px;
+  }
+  .award-icon { font-size: 32px; }
+  .award-text h5 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px; color: var(--ink); margin-bottom: 4px;
+  }
+  .award-text p { font-size: 13px; color: var(--mid); }
+
+  /* SERVICES */
+  .services { padding: 100px 64px; background: var(--off-white); }
+  .services-header { margin-bottom: 60px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service-card {
+    background: var(--white); padding: 44px 36px;
+    border: 1px solid var(--stone);
+    transition: all 0.3s; cursor: default;
+    position: relative;
+  }
+  .service-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 40px rgba(196,164,107,0.12);
+    transform: translateY(-3px);
+  }
+  .service-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.14em; margin-bottom: 20px;
+  }
+  .service-icon { font-size: 28px; margin-bottom: 16px; }
+  .service-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 20px; font-weight: 400;
+    color: var(--ink); margin-bottom: 14px; line-height: 1.3;
+  }
+  .service-desc { font-size: 14px; line-height: 1.8; color: var(--mid); }
+
+  /* PREPLANNING */
+  .preplanning { padding: 100px 64px; }
+  .preplanning-inner {
+    background: var(--ink);
+    padding: 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .preplanning-left .section-label { color: var(--gold-light); }
+  .preplanning-left .section-label::before { background: var(--gold-light); }
+  .preplanning-left .section-heading { color: var(--white); margin-bottom: 20px; }
+  .preplanning-left p { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.9; margin-bottom: 14px; }
+  .preplanning-left .btn-gold { margin-top: 20px; display: inline-block; }
+  .preplan-list { list-style: none; }
+  .preplan-item {
+    display: flex; align-items: flex-start; gap: 18px;
+    padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .preplan-item:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+  .preplan-check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border: 1px solid rgba(196,164,107,0.4);
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin-top: 1px;
+    font-size: 10px; color: var(--gold-light);
+  }
+  .preplan-item h4 { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 4px; }
+  .preplan-item p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+  /* LOCATIONS */
+  .locations { padding: 100px 64px; background: var(--off-white); }
+  .locations-header { margin-bottom: 60px; }
+  .locations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .location-card {
+    background: var(--white); padding: 52px 48px;
+    border: 1px solid var(--stone);
+    position: relative; overflow: hidden;
+  }
+  .location-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .location-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px; font-weight: 400;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .location-chapel {
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 32px;
+  }
+  .loc-row {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .loc-icon { font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+  .loc-text { font-size: 14px; color: var(--mid); line-height: 1.6; }
+  .loc-text a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
+  .loc-text a:hover { color: var(--gold); }
+  .location-badges {
+    margin-top: 28px; padding-top: 24px;
+    border-top: 1px solid var(--stone);
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .badge {
+    font-size: 11px; padding: 5px 12px;
+    background: var(--warm-grey); color: var(--mid);
+    letter-spacing: 0.04em; border-radius: 2px;
+  }
+
+  /* REVIEWS */
+  .reviews { padding: 100px 64px; }
+  .reviews-header { margin-bottom: 60px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px; }
+  .review-card {
+    background: var(--off-white); padding: 40px 32px;
+    border: 1px solid var(--stone);
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-color: var(--gold); }
+  .review-stars { color: var(--gold); letter-spacing: 2px; font-size: 13px; margin-bottom: 18px; }
+  .review-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px; font-style: italic;
+    line-height: 1.75; color: var(--ink); margin-bottom: 20px;
+  }
+  .review-author { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .review-wide {
+    background: var(--ink); padding: 48px;
+    display: flex; align-items: center; gap: 60px;
+    flex-wrap: wrap;
+  }
+  .review-wide-text {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px; font-style: italic;
+    line-height: 1.6; color: rgba(255,255,255,0.9);
+    flex: 1; min-width: 260px;
+  }
+  .review-wide-stat { text-align: center; flex-shrink: 0; }
+  .review-wide-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 52px; color: var(--gold-light); line-height: 1;
+  }
+  .review-wide-label { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 6px; }
+
+  /* GRIEF */
+  .grief { padding: 100px 64px; background: var(--off-white); }
+  .grief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .grief-left .section-heading { }
+  .grief-left p { font-size: 15px; line-height: 1.9; color: var(--mid); margin-bottom: 16px; }
+  .grief-links { margin-top: 36px; display: flex; flex-direction: column; gap: 10px; }
+  .grief-link {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px; background: var(--white);
+    border: 1px solid var(--stone);
+    font-size: 14px; color: var(--ink);
+    text-decoration: none; transition: all 0.2s;
+  }
+  .grief-link:hover { border-color: var(--gold); color: var(--gold); }
+  .grief-link span { margin-left: auto; font-size: 16px; }
+  .grief-right { }
+  .grief-callout {
+    background: var(--white); padding: 52px 44px;
+    border: 1px solid var(--stone);
+    text-align: center;
+  }
+  .grief-callout-icon { font-size: 40px; margin-bottom: 20px; }
+  .grief-callout h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--ink); margin-bottom: 16px; line-height: 1.3;
+  }
+  .grief-callout p { font-size: 14px; color: var(--mid); line-height: 1.8; margin-bottom: 28px; }
+  .grief-phones { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .grief-phone {
+    padding: 14px 20px; background: var(--off-white);
+    border: 1px solid var(--stone); text-align: center;
+  }
+  .grief-phone span { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .grief-phone a { font-size: 16px; font-weight: 600; color: var(--ink); text-decoration: none; }
+
+  /* CONTACT */
+  .contact { padding: 100px 64px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 60px; }
+  .contact-left h3 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--ink); margin-bottom: 18px; line-height: 1.4;
+  }
+  .contact-left p { font-size: 15px; line-height: 1.9; color: var(--mid); margin-bottom: 36px; }
+  .contact-detail { display: flex; gap: 14px; margin-bottom: 22px; align-items: flex-start; }
+  .contact-icon { font-size: 16px; flex-shrink: 0; margin-top: 3px; }
+  .contact-detail-text span {
+    display: block; font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+  }
+  .contact-detail-text a, .contact-detail-text p {
+    font-size: 15px; color: var(--ink); text-decoration: none;
+    transition: color 0.2s; margin: 0; line-height: 1.5;
+  }
+  .contact-detail-text a:hover { color: var(--gold); }
+  .form-group { margin-bottom: 16px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 14px 18px;
+    background: var(--off-white);
+    border: 1px solid var(--stone);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px; color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+    border-radius: 2px;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); background: var(--white); }
+  .form-group textarea { height: 110px; resize: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-submit {
+    width: 100%; padding: 16px;
+    background: var(--gold); color: white;
+    font-family: 'Nunito', sans-serif; font-weight: 600;
+    font-size: 13px; letter-spacing: 0.1em;
+    text-transform: uppercase; border: none;
+    cursor: pointer; transition: background 0.25s; border-radius: 2px;
+  }
+  .form-submit:hover { background: var(--ink); }
+
+  /* FOOTER */
+  footer { background: var(--ink); padding: 72px 64px 40px; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 52px; padding-bottom: 52px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px; font-weight: 400;
+    color: rgba(255,255,255,0.85); margin-bottom: 6px;
+  }
+  .footer-brand-sub {
+    font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-desc { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.8; }
+  .footer-col h4 {
+    font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a { font-size: 13px; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: rgba(255,255,255,0.7); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
+  .footer-lic { font-size: 11px; color: rgba(255,255,255,0.2); }
+  .footer-credit { font-size: 11px; color: rgba(255,255,255,0.15); }
+  .footer-credit a { color: rgba(255,255,255,0.15); text-decoration: none; }
+
+  /* ANIMATIONS */
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade.in { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 24px; }
+    .ribbon { padding: 20px 24px; flex-direction: column; gap: 12px; }
+    .about, .services, .preplanning, .locations, .reviews, .grief, .contact { padding: 72px 24px; }
+    .about-grid, .preplanning-grid, .grief-grid, .contact-grid, .locations-grid { grid-template-columns: 1fr; gap: 48px; }
+    .preplanning-inner { padding: 48px 32px; grid-template-columns: 1fr; gap: 48px; }
+    .services-grid, .reviews-grid { grid-template-columns: 1fr; }
+    footer { padding: 48px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-name">Skwarchuk Funeral Homes</div>
+    <div class="nav-sub">Family Owned Since 1973</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Family</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#preplanning">Pre-Planning</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#grief">Grief Support</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:9057753335" class="nav-call">(905) 775-3335</a>
+    <a href="#contact" class="nav-btn">We're Here for You</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Bradford & Mount Albert, Ontario</div>
+    <h1>When You Need Us Most,<br><em>We Are Here.</em></h1>
+    <p class="hero-sub">The Skwarchuk family has been walking alongside Bradford families through life's most difficult moments since 1973. Compassionate, personal, and professional — every time.</p>
+    <div class="hero-ctas">
+      <a href="tel:9057753335" class="btn-gold">Call Us — 24/7</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-stat">
+        <div class="trust-num">50+</div>
+        <div class="trust-label">Years in Bradford</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-num">2</div>
+        <div class="trust-label">Locations</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-num">24/7</div>
+        <div class="trust-label">Always Available</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-num">All</div>
+        <div class="trust-label">Faiths Welcome</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg viewBox="0 0 560 600" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0;">
+      <!-- Soft background wash -->
+      <rect width="560" height="600" fill="#f3f0eb"/>
+      <!-- Gentle light from top -->
+      <radialGradient id="heroLight" cx="50%" cy="20%" r="70%">
+        <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#f3f0eb" stop-opacity="0"/>
+      </radialGradient>
+      <rect width="560" height="600" fill="url(#heroLight)"/>
+
+      <!-- Architectural chapel outline - simple, dignified -->
+      <g opacity="0.12" fill="none" stroke="#2b2620" stroke-width="1.5">
+        <!-- Building base -->
+        <rect x="140" y="280" width="280" height="200"/>
+        <!-- Roof peak -->
+        <polyline points="120,280 280,160 440,280"/>
+        <!-- Cross on peak -->
+        <line x1="280" y1="140" x2="280" y2="180"/>
+        <line x1="268" y1="155" x2="292" y2="155"/>
+        <!-- Door -->
+        <path d="M240,480 L240,380 Q280,355 320,380 L320,480"/>
+        <!-- Windows -->
+        <rect x="160" y="310" width="50" height="70" rx="25"/>
+        <rect x="350" y="310" width="50" height="70" rx="25"/>
+        <!-- Steps -->
+        <line x1="220" y1="480" x2="340" y2="480"/>
+        <line x1="210" y1="490" x2="350" y2="490"/>
+        <line x1="200" y1="500" x2="360" y2="500"/>
+      </g>
+
+      <!-- Soft floral accents -->
+      <g opacity="0.18">
+        <!-- Left flowers -->
+        <circle cx="100" cy="420" r="18" fill="#c4a46b"/>
+        <circle cx="82" cy="400" r="12" fill="#dfc08a"/>
+        <circle cx="118" cy="405" r="10" fill="#c4a46b"/>
+        <circle cx="95" cy="390" r="8" fill="#dfc08a"/>
+        <line x1="100" y1="438" x2="100" y2="500" stroke="#b0a898" stroke-width="1.5"/>
+        <line x1="100" y1="455" x2="85" y2="445" stroke="#b0a898" stroke-width="1"/>
+        <line x1="100" y1="470" x2="115" y2="460" stroke="#b0a898" stroke-width="1"/>
+
+        <!-- Right flowers -->
+        <circle cx="460" cy="400" r="16" fill="#c4a46b"/>
+        <circle cx="478" cy="382" r="11" fill="#dfc08a"/>
+        <circle cx="444" cy="386" r="9" fill="#c4a46b"/>
+        <circle cx="465" cy="374" r="7" fill="#dfc08a"/>
+        <line x1="460" y1="416" x2="460" y2="500" stroke="#b0a898" stroke-width="1.5"/>
+        <line x1="460" y1="435" x2="445" y2="425" stroke="#b0a898" stroke-width="1"/>
+        <line x1="460" y1="450" x2="475" y2="442" stroke="#b0a898" stroke-width="1"/>
+      </g>
+
+      <!-- Gold decorative ring -->
+      <circle cx="280" cy="300" r="150" fill="none" stroke="#c4a46b" stroke-width="0.5" opacity="0.25"/>
+      <circle cx="280" cy="300" r="170" fill="none" stroke="#c4a46b" stroke-width="0.25" opacity="0.15"/>
+
+      <!-- Central text -->
+      <text x="280" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#7a7068" opacity="0.6" letter-spacing="3">SERVING FAMILIES SINCE 1973</text>
+      <line x1="160" y1="540" x2="220" y2="540" stroke="#c4a46b" stroke-width="0.5" opacity="0.4"/>
+      <line x1="340" y1="540" x2="400" y2="540" stroke="#c4a46b" stroke-width="0.5" opacity="0.4"/>
+
+      <!-- Dove silhouette -->
+      <g opacity="0.14" fill="#2b2620" transform="translate(245,88)">
+        <path d="M35,20 Q28,10 18,8 Q12,7 8,12 Q5,16 8,20 Q12,25 20,24 Q26,23 30,18 Q36,14 40,16 Q44,18 42,22 Q40,26 35,25 Q28,24 24,28 Q20,32 22,37 Q24,40 28,38 Q32,36 35,30 Q38,24 35,20Z"/>
+        <path d="M8,12 Q2,8 0,14 Q-1,18 4,20 Q8,21 8,12Z"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <div class="ribbon-item"><strong>Available 24/7</strong> — Day or Night, We Answer</div>
+  <div class="ribbon-dot"></div>
+  <div class="ribbon-item"><strong>All Faiths & Cultures</strong> — Welcomed & Honoured</div>
+  <div class="ribbon-dot"></div>
+  <div class="ribbon-item"><strong>Family Owned</strong> — Bill, Joan, Jodi & Jill</div>
+  <div class="ribbon-dot"></div>
+  <div class="ribbon-item"><strong>Bradford & Mount Albert</strong> — Two Locations</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-left fade">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-heading">A Family Committed to Yours</h2>
+      <p class="about-text">When Bill and Joan Skwarchuk took ownership of the funeral home in 1973, they made a simple promise to the Bradford community: to treat every family as their own. Over fifty years later, that promise has never changed.</p>
+      <p class="about-text">Today, daughters Jodi Ben and Jill Skwarchuk-Tiano carry the family legacy forward — along with a dedicated team that shares their father's most important lesson. Be compassionate. Be present. Guide families through the hardest days of their lives with grace.</p>
+      <p class="about-text">In 2024, Mayor James Leduc presented the Skwarchuk family with a Certificate of Achievement in honour of their 50th anniversary — a recognition of five decades of unwavering service to Bradford and the surrounding community.</p>
+      <div class="about-quote">
+        <p>"This is the last place they want to be. You have to just kind of guide them — it is a difficult time, but we're here to help you through those days."</p>
+        <cite>— Jill Skwarchuk-Tiano</cite>
+      </div>
+    </div>
+    <div class="about-right fade">
+      <div class="family-timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">🏠</div>
+          <div class="timeline-content">
+            <div class="timeline-year">1973</div>
+            <h4>Bill & Joan Take Ownership</h4>
+            <p>The Skwarchuk family begins their journey serving Bradford families with compassion and dedication.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">💻</div>
+          <div class="timeline-content">
+            <div class="timeline-year">Late 1990s</div>
+            <h4>Jodi Joins the Family Business</h4>
+            <p>Jodi Ben joins and leads the charge on modernizing the business — digitizing decades of records and expanding services.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">📍</div>
+          <div class="timeline-content">
+            <div class="timeline-year">Ongoing</div>
+            <h4>Two Locations, One Family</h4>
+            <p>Serving Bradford from the Lathangue Chapel and Mount Albert from the Theaker Chapel — two communities, one trusted name.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">⭐</div>
+          <div class="timeline-content">
+            <div class="timeline-year">2024</div>
+            <h4>50th Anniversary</h4>
+            <p>Mayor James Leduc presents the Skwarchuk family with a Certificate of Achievement celebrating 50 years of service.</p>
+          </div>
+        </div>
+      </div>
+      <div class="award-badge">
+        <div class="award-icon">🏆</div>
+        <div class="award-text">
+          <h5>Certificate of Achievement — Bradford, ON</h5>
+          <p>Presented by Mayor James Leduc in honour of 50 years of community service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header fade">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-heading">Full Care, Every Step of the Way</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade">
+      <div class="service-num">01</div>
+      <div class="service-icon">🕊️</div>
+      <div class="service-title">Traditional Funeral Services</div>
+      <p class="service-desc">Full-service traditional funerals tailored to your family's wishes, faith, and cultural traditions. We handle every detail with care.</p>
+    </div>
+    <div class="service-card fade">
+      <div class="service-num">02</div>
+      <div class="service-icon">🌿</div>
+      <div class="service-title">Cremation Services</div>
+      <p class="service-desc">Dignified cremation options including direct cremation, memorial services with cremated remains, and eco-friendly alternatives.</p>
+    </div>
+    <div class="service-card fade">
+      <div class="service-num">03</div>
+      <div class="service-icon">🌸</div>
+      <div class="service-title">Memorial Services</div>
+      <p class="service-desc">Personalized celebrations of life that honour who your loved one truly was — intimate or large, traditional or unique.</p>
+    </div>
+    <div class="service-card fade">
+      <div class="service-num">04</div>
+      <div class="service-icon">📋</div>
+      <div class="service-title">Funeral Pre-Planning</div>
+      <p class="service-desc">Give your family the gift of peace of mind. Pre-plan at your own pace so your wishes are honoured and your loved ones are protected.</p>
+    </div>
+    <div class="service-card fade">
+      <div class="service-num">05</div>
+      <div class="service-icon">🏡</div>
+      <div class="service-title">Reception & Visitation</div>
+      <p class="service-desc">Our facilities include a chapel, multiple visitation rooms, and a warm coffee lounge — designed for comfort and togetherness.</p>
+    </div>
+    <div class="service-card fade">
+      <div class="service-num">06</div>
+      <div class="service-icon">💻</div>
+      <div class="service-title">Online Tributes</div>
+      <p class="service-desc">Interactive online tributes so family and friends near and far can share memories, leave condolences, and pay their respects.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRE-PLANNING -->
+<section class="preplanning" id="preplanning">
+  <div class="preplanning-inner">
+    <div class="preplanning-left fade">
+      <div class="section-label">Plan Ahead</div>
+      <h2 class="section-heading">The Greatest Gift You Can Give Your Family</h2>
+      <p>Pre-planning your funeral is one of the most loving things you can do for the people who matter most. It ensures your wishes are honoured, and protects your family from the burden of difficult decisions during grief.</p>
+      <p>Our team will guide you through the process gently, at your own pace, with no pressure. All faiths and customs are welcomed and fully accommodated.</p>
+      <a href="#contact" class="btn-gold">Start the Conversation</a>
+    </div>
+    <div class="preplanning-right fade">
+      <ul class="preplan-list">
+        <li class="preplan-item">
+          <div class="preplan-check">✓</div>
+          <div>
+            <h4>Your wishes are honoured exactly</h4>
+            <p>Everything is documented and followed, so there's no guessing.</p>
+          </div>
+        </li>
+        <li class="preplan-item">
+          <div class="preplan-check">✓</div>
+          <div>
+            <h4>Your family is protected from difficult decisions</h4>
+            <p>Removes the emotional burden from grieving loved ones.</p>
+          </div>
+        </li>
+        <li class="preplan-item">
+          <div class="preplan-check">✓</div>
+          <div>
+            <h4>Lock in today's prices</h4>
+            <p>Pre-funding protects against future cost increases.</p>
+          </div>
+        </li>
+        <li class="preplan-item">
+          <div class="preplan-check">✓</div>
+          <div>
+            <h4>All faiths & customs fully accommodated</h4>
+            <p>We serve every background with respect and care.</p>
+          </div>
+        </li>
+        <li class="preplan-item">
+          <div class="preplan-check">✓</div>
+          <div>
+            <h4>At-need financing available</h4>
+            <p>Financial support options available when families need them.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations" id="locations">
+  <div class="locations-header fade">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-heading">Two Locations to Serve You</h2>
+  </div>
+  <div class="locations-grid">
+    <div class="location-card fade">
+      <div class="location-name">Bradford</div>
+      <div class="location-chapel">Lathangue Chapel — Licence FE-51</div>
+      <div class="loc-row">
+        <div class="loc-icon">📍</div>
+        <div class="loc-text">30 Simcoe Road, P.O. Box 318<br>Bradford, ON · L3Z 2A9</div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">📞</div>
+        <div class="loc-text">
+          <a href="tel:9057753335">(905) 775-3335</a> · <a href="tel:18002094803">1-800-209-4803</a>
+        </div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">📠</div>
+        <div class="loc-text">Fax: (905) 775-8534</div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">✉️</div>
+        <div class="loc-text"><a href="mailto:support@skwarchukfuneralhome.com">support@skwarchukfuneralhome.com</a></div>
+      </div>
+      <div class="location-badges">
+        <span class="badge">♿ Accessible</span>
+        <span class="badge">Reception Space</span>
+        <span class="badge">Pre-Need Program</span>
+        <span class="badge">At-Need Financing</span>
+      </div>
+    </div>
+    <div class="location-card fade">
+      <div class="location-name">Mount Albert</div>
+      <div class="location-chapel">Theaker Chapel</div>
+      <div class="loc-row">
+        <div class="loc-icon">📍</div>
+        <div class="loc-text">19153 Centre Street<br>Mount Albert, ON · L0G 1M0</div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">📞</div>
+        <div class="loc-text">
+          <a href="tel:9058958062">(905) 895-8062</a> · <a href="tel:18002094803">1-800-209-4803</a>
+        </div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">🕐</div>
+        <div class="loc-text">Available 24 hours, 7 days a week</div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon">✉️</div>
+        <div class="loc-text"><a href="mailto:support@skwarchukfuneralhome.com">support@skwarchukfuneralhome.com</a></div>
+      </div>
+      <div class="location-badges">
+        <span class="badge">🌿 Green Burial</span>
+        <span class="badge">Veteran Services</span>
+        <span class="badge">Direct Burial</span>
+        <span class="badge">All Faiths</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header fade">
+    <div class="section-label">What Families Say</div>
+    <h2 class="section-heading">Trusted by Bradford for Generations</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Thank you for always being there to welcome our family with open arms."</p>
+      <div class="review-author">— Bradford Family</div>
+    </div>
+    <div class="review-card fade">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The staff made us feel supported every step of the way. In the hardest moment of our lives, they were exactly what we needed."</p>
+      <div class="review-author">— Community Member</div>
+    </div>
+    <div class="review-card fade">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Professional, compassionate, and genuinely caring. They treated us like we were their own family."</p>
+      <div class="review-author">— Bradford Resident</div>
+    </div>
+  </div>
+  <div class="review-wide fade" style="margin-top:20px;">
+    <div class="review-wide-text">"They do such a good job. I thought I was good, but they're better."</div>
+    <div class="review-wide-stat">
+      <div class="review-wide-num">4.3★</div>
+      <div class="review-wide-label">Google Rating</div>
+    </div>
+    <div class="review-wide-stat">
+      <div class="review-wide-num">50+</div>
+      <div class="review-wide-label">Years Trusted</div>
+    </div>
+  </div>
+</section>
+
+<!-- GRIEF -->
+<section class="grief" id="grief">
+  <div class="grief-grid">
+    <div class="grief-left fade">
+      <div class="section-label">After the Service</div>
+      <h2 class="section-heading">You Don't Have to Face Grief Alone</h2>
+      <p>The Skwarchuk family understands that our responsibility to you doesn't end after the service. Grief is a journey — and we're here for that journey too.</p>
+      <p>Whether you need someone to talk to, resources on coping with loss, or help sending flowers and tributes to a family — we're always available.</p>
+      <div class="grief-links">
+        <a href="#contact" class="grief-link">📖 Grief Support & Educational Resources <span>→</span></a>
+        <a href="#contact" class="grief-link">💻 Leave an Online Tribute or Condolence <span>→</span></a>
+        <a href="#contact" class="grief-link">🌸 Send Flowers to a Service <span>→</span></a>
+        <a href="#contact" class="grief-link">❓ Ask the Director a Question <span>→</span></a>
+      </div>
+    </div>
+    <div class="grief-right fade">
+      <div class="grief-callout">
+        <div class="grief-callout-icon">🤝</div>
+        <h3>We Are Always Available — Day or Night</h3>
+        <p>When you need us, we answer. There is no wrong time to call. Our family is here for yours — 24 hours a day, 7 days a week, 365 days a year.</p>
+        <div class="grief-phones">
+          <div class="grief-phone">
+            <span>Bradford — 24/7</span>
+            <a href="tel:9057753335">(905) 775-3335</a>
+          </div>
+          <div class="grief-phone">
+            <span>Mount Albert — 24/7</span>
+            <a href="tel:9058958062">(905) 895-8062</a>
+          </div>
+          <div class="grief-phone">
+            <span>Toll Free</span>
+            <a href="tel:18002094803">1-800-209-4803</a>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold" style="display:block;text-align:center;">Send Us a Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label fade">Reach Out</div>
+  <h2 class="section-heading fade">We're Here to Help</h2>
+  <div class="contact-grid">
+    <div class="contact-left fade">
+      <h3>You don't have to navigate this alone.</h3>
+      <p>Whether you've just experienced a loss, want to explore pre-planning, or simply have a question — please reach out. We are always here, and we will always answer.</p>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <span>Bradford (24/7)</span>
+          <a href="tel:9057753335">(905) 775-3335</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <span>Mount Albert (24/7)</span>
+          <a href="tel:9058958062">(905) 895-8062</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <span>Toll Free</span>
+          <a href="tel:18002094803">1-800-209-4803</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail-text">
+          <span>Email</span>
+          <a href="mailto:support@skwarchukfuneralhome.com">support@skwarchukfuneralhome.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right fade">
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group"><input type="text" name="first_name" placeholder="First Name" required></div>
+          <div class="form-group"><input type="text" name="last_name" placeholder="Last Name" required></div>
+        </div>
+        <div class="form-group"><input type="email" name="email" placeholder="Email Address" required></div>
+        <div class="form-group"><input type="tel" name="phone" placeholder="Phone Number"></div>
+        <div class="form-group">
+          <select name="reason" required>
+            <option value="" disabled selected>How Can We Help?</option>
+            <option>I've experienced a recent loss</option>
+            <option>I'm interested in pre-planning</option>
+            <option>I have a question about services</option>
+            <option>I need grief support resources</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><textarea name="message" placeholder="Please share anything that would help us support you..."></textarea></div>
+        <button type="submit" class="form-submit" id="formBtn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Skwarchuk Funeral Homes</div>
+      <div class="footer-brand-sub">Family Owned & Operated Since 1973</div>
+      <p class="footer-desc">Serving Bradford, Mount Albert, and the surrounding communities with compassionate, professional, and personal funeral care for over 50 years.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Traditional Funerals</a></li>
+        <li><a href="#services">Cremation</a></li>
+        <li><a href="#services">Memorial Services</a></li>
+        <li><a href="#services">Reception & Visitation</a></li>
+        <li><a href="#services">Online Tributes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#preplanning">Pre-Planning</a></li>
+        <li><a href="#grief">Grief Support</a></li>
+        <li><a href="#about">Our Family</a></li>
+        <li><a href="#locations">Locations</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:9057753335">Bradford: (905) 775-3335</a></li>
+        <li><a href="tel:9058958062">Mt. Albert: (905) 895-8062</a></li>
+        <li><a href="tel:18002094803">Toll Free: 1-800-209-4803</a></li>
+        <li><a href="mailto:support@skwarchukfuneralhome.com">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Skwarchuk Funeral Homes — Bradford & Mount Albert, ON.</div>
+    <div class="footer-lic">Licensed by the Bereavement Authority of Ontario · FE-51</div>
+    <div class="footer-credit">Designed by <a href="mailto:Northpointdigitalltd@gmail.com">North Point Digital</a></div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('in'), i * 90);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+  async function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('formBtn');
+    const form = document.getElementById('contactForm');
+    btn.textContent = 'Sending...'; btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Message Received — We\'ll Be in Touch ✓';
+      btn.style.background = '#2b2620';
+      form.reset();
+      setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; btn.disabled = false; }, 4000);
+    }, 1000);
+  }
+</script>
+</body>
+</html>
